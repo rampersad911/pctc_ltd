@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primary Care Transformation Consulting Ltd | Digital Infrastructure Advisory</title>
+<meta name="description" content="Specialist consultancy delivering digital infrastructure planning and HSCN connectivity advisory for GP practice mergers, relocations, and new primary care facilities.">
+<meta name="keywords" content="NHS digital infrastructure, HSCN connectivity, GP practice relocation, primary care consultancy, digital infrastructure advisory">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  /* ===== DESIGN SYSTEM ===== */
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #0f2040;
+    --blue: #1a3a5c;
+    --blue-mid: #1e4976;
+    --accent: #2e7dc4;
+    --accent-light: #4a9fd4;
+    --slate: #4a6080;
+    --steel: #6b8299;
+    --fog: #e8edf3;
+    --mist: #f2f5f9;
+    --white: #ffffff;
+    --text: #1c2b3a;
+    --text-mid: #3d5166;
+    --text-light: #6b8299;
+    --border: #d4dde8;
+    --border-light: #e8edf3;
+    --gold: #b8943f;
+    --gold-light: #d4ad5a;
+
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2.5rem;
+    --space-xl: 4rem;
+    --space-2xl: 6rem;
+    --space-3xl: 9rem;
+
+    --max-w: 1180px;
+    --radius: 3px;
+    --radius-lg: 6px;
+
+    --shadow-sm: 0 1px 4px rgba(10,22,40,0.08);
+    --shadow-md: 0 4px 20px rgba(10,22,40,0.10);
+    --shadow-lg: 0 12px 48px rgba(10,22,40,0.14);
+    --shadow-card: 0 2px 12px rgba(10,22,40,0.08), 0 0 0 1px rgba(10,22,40,0.04);
+
+    --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; scroll-padding-top: 80px; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ===== TYPOGRAPHY ===== */
+  .display { font-family: var(--font-display); font-weight: 500; line-height: 1.15; }
+  .display-xl { font-size: clamp(2.8rem, 5vw, 4.8rem); }
+  .display-lg { font-size: clamp(2.2rem, 3.5vw, 3.4rem); }
+  .display-md { font-size: clamp(1.7rem, 2.5vw, 2.5rem); }
+  .display-sm { font-size: clamp(1.4rem, 2vw, 1.9rem); }
+
+  .body-lg { font-size: 1.125rem; line-height: 1.7; font-weight: 300; }
+  .body-md { font-size: 1rem; line-height: 1.7; font-weight: 300; }
+  .body-sm { font-size: 0.875rem; line-height: 1.65; }
+  .label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+
+  .text-navy { color: var(--navy); }
+  .text-blue { color: var(--blue); }
+  .text-accent { color: var(--accent); }
+  .text-slate { color: var(--slate); }
+  .text-steel { color: var(--steel); }
+  .text-white { color: var(--white); }
+  .text-mid { color: var(--text-mid); }
+  .text-light { color: var(--text-light); }
+  .text-gold { color: var(--gold); }
+
+  /* ===== LAYOUT ===== */
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--space-lg); }
+  @media (max-width: 768px) { .container { padding: 0 var(--space-sm); } }
+
+  .section { padding: var(--space-3xl) 0; }
+  .section-sm { padding: var(--space-2xl) 0; }
+  .section-lg { padding: calc(var(--space-3xl) * 1.2) 0; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
+
+  @media (max-width: 900px) {
+    .grid-3 { grid-template-columns: 1fr; gap: var(--space-md); }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem; border-radius: var(--radius);
+    font-family: var(--font-body); font-size: 0.875rem; font-weight: 500;
+    letter-spacing: 0.02em; cursor: pointer; border: none;
+    transition: var(--transition); white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--accent); color: var(--white);
+  }
+  .btn-primary:hover { background: #2570b0; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(46,125,196,0.3); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.7); }
+  .btn-outline-dark {
+    background: transparent; color: var(--blue);
+    border: 1px solid var(--border);
+  }
+  .btn-outline-dark:hover { background: var(--mist); border-color: var(--accent); color: var(--accent); }
+  .btn-ghost {
+    background: transparent; color: var(--accent); padding: 0;
+    font-size: 0.875rem; font-weight: 500;
+  }
+  .btn-ghost:hover { color: var(--blue); }
+  .btn-ghost .arrow { display: inline-block; transition: transform 0.2s; margin-left: 4px; }
+  .btn-ghost:hover .arrow { transform: translateX(4px); }
+
+  /* ===== NAVIGATION ===== */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    transition: var(--transition);
+    border-bottom: 1px solid transparent;
+  }
+  .nav.scrolled {
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom-color: var(--border-light);
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px; max-width: var(--max-w); margin: 0 auto; padding: 0 var(--space-lg);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--white); transition: var(--transition);
+  }
+  .nav.scrolled .nav-logo { color: var(--navy); }
+  .nav-logo-mark {
+    width: 36px; height: 36px;
+    background: var(--accent); border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-mark svg { width: 20px; height: 20px; fill: white; }
+  .nav-logo-text { line-height: 1.2; }
+  .nav-logo-name { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.01em; }
+  .nav-logo-tag { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
+
+  .nav-links { display: flex; align-items: center; gap: var(--space-lg); }
+  .nav-link {
+    font-size: 0.82rem; font-weight: 400; letter-spacing: 0.03em;
+    color: rgba(255,255,255,0.85); transition: var(--transition);
+    position: relative;
+  }
+  .nav.scrolled .nav-link { color: var(--text-mid); }
+  .nav-link::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--accent); transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+  .nav-link:hover { color: var(--white); }
+  .nav.scrolled .nav-link:hover { color: var(--accent); }
+  .nav-link:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: var(--accent); color: var(--white) !important;
+    padding: 0.5rem 1.25rem; border-radius: var(--radius);
+    font-size: 0.82rem !important; font-weight: 500 !important;
+    transition: var(--transition);
+  }
+  .nav-cta:hover { background: #2570b0; }
+  .nav-cta::after { display: none; }
+
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .nav-hamburger span {
+    width: 24px; height: 2px; background: currentColor;
+    transition: var(--transition); border-radius: 1px;
+  }
+  .nav.scrolled .nav-hamburger { color: var(--navy); }
+  .nav-hamburger:not(.scrolled) { color: white; }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; color: white; }
+    .nav.scrolled .nav-hamburger { color: var(--navy); }
+    .nav-mobile-open .nav-links {
+      display: flex; flex-direction: column; align-items: flex-start;
+      position: absolute; top: 70px; left: 0; right: 0;
+      background: var(--white); padding: var(--space-md) var(--space-lg);
+      gap: var(--space-sm); border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-md);
+    }
+    .nav-mobile-open .nav-link { color: var(--text-mid) !important; font-size: 0.95rem; }
+    .nav-mobile-open .nav-cta { width: 100%; text-align: center; }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative; min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(30,73,118,0.7) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(46,125,196,0.2) 0%, transparent 50%),
+      linear-gradient(135deg, #0a1628 0%, #0f2040 50%, #0a1628 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; overflow: hidden; opacity: 0.06;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-accent-line {
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--gold), transparent);
+    opacity: 0.7;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 120px 0 80px;
+    max-width: 750px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    margin-bottom: var(--space-lg);
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-eyebrow-line { width: 32px; height: 1px; background: var(--gold); }
+  .hero-eyebrow-text {
+    font-size: 0.68rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold-light);
+  }
+  .hero-headline {
+    color: var(--white); margin-bottom: var(--space-md);
+    opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+  }
+  .hero-subheadline {
+    color: rgba(255,255,255,0.7); max-width: 600px;
+    margin-bottom: var(--space-md);
+    opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+  }
+  .hero-support {
+    color: rgba(255,255,255,0.5); max-width: 560px;
+    margin-bottom: var(--space-xl);
+    opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
+  }
+  .hero-ctas {
+    display: flex; gap: var(--space-sm); flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.7s 0.8s forwards;
+  }
+  .hero-badge {
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    width: 380px; opacity: 0.06;
+  }
+  @media (max-width: 900px) { .hero-badge { display: none; } }
+
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0; animation: fadeIn 1s 1.2s forwards; cursor: pointer;
+    color: rgba(255,255,255,0.35);
+  }
+  .hero-scroll-text { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; }
+  .hero-scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+    animation: scrollLine 2s 1.5s infinite;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scrollLine {
+    0%, 100% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); }
+  }
+
+  /* ===== INTRO BAND ===== */
+  .intro-band {
+    background: var(--mist); border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-lg) 0;
+  }
+  .intro-band-inner {
+    display: flex; align-items: center; gap: var(--space-xl); flex-wrap: wrap;
+  }
+  .intro-band-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.8rem; color: var(--text-mid); letter-spacing: 0.02em;
+  }
+  .intro-band-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  /* ===== SECTION HEADER ===== */
+  .section-header { margin-bottom: var(--space-xl); }
+  .section-header-centered { text-align: center; }
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-bottom: var(--space-sm);
+  }
+  .section-eyebrow-line { width: 24px; height: 1px; background: var(--accent); }
+  .section-eyebrow-text {
+    font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .section-title { margin-bottom: var(--space-sm); }
+  .section-lead { max-width: 600px; color: var(--text-mid); }
+  .section-header-centered .section-lead { margin: 0 auto; }
+  .section-divider {
+    width: 40px; height: 2px; background: var(--accent);
+    margin-top: var(--space-sm);
+  }
+  .section-header-centered .section-divider { margin: var(--space-sm) auto 0; }
+
+  /* ===== INTRO SECTION ===== */
+  .intro { background: var(--white); }
+  .intro-header { max-width: 680px; margin-bottom: var(--space-xl); }
+  .intro-columns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); align-items: start; }
+  @media (max-width: 800px) { .intro-columns { grid-template-columns: 1fr; } }
+  .intro-credential {
+    margin-top: var(--space-lg); padding: var(--space-md);
+    border-left: 3px solid var(--accent);
+    background: var(--mist);
+  }
+  .intro-credential p { font-size: 0.9rem; color: var(--text-mid); font-style: italic; line-height: 1.65; }
+  .intro-col p + p { margin-top: var(--space-md); }
+  .intro-highlight {
+    margin-top: var(--space-xl); padding: var(--space-md) var(--space-lg);
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue-mid) 100%);
+    border-radius: var(--radius-lg);
+    color: var(--white);
+  }
+  .intro-highlight p { font-size: 1rem; line-height: 1.65; color: rgba(255,255,255,0.85); }
+
+  /* ===== ABOUT ===== */
+  .about { background: var(--mist); }
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-2xl); align-items: center; }
+  @media (max-width: 800px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-strengths { list-style: none; margin-top: var(--space-lg); }
+  .about-strength {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: var(--space-sm) 0; border-bottom: 1px solid var(--border-light);
+  }
+  .about-strength:last-child { border-bottom: none; }
+  .about-strength-icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .about-strength-icon svg { width: 14px; height: 14px; fill: white; }
+  .about-strength p { font-size: 0.9rem; color: var(--text-mid); }
+  .about-visual {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    border-radius: var(--radius-lg); padding: var(--space-xl);
+    position: relative; overflow: hidden;
+  }
+  .about-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .about-visual-stat { margin-bottom: var(--space-lg); padding-bottom: var(--space-lg); border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .about-visual-stat:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .about-visual-stat .display-md { color: var(--white); margin-bottom: 4px; }
+  .about-visual-stat p { font-size: 0.8rem; color: rgba(255,255,255,0.55); letter-spacing: 0.05em; }
+
+  /* ===== SERVICES ===== */
+  .services { background: var(--white); }
+  .service-card {
+    background: var(--white); border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg); padding: var(--space-xl);
+    transition: var(--transition); position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent); transform: scaleX(0); transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .service-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); border-color: var(--border); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-number {
+    font-family: var(--font-display); font-size: 4rem; font-weight: 400;
+    color: var(--fog); line-height: 1; margin-bottom: var(--space-sm);
+    user-select: none;
+  }
+  .service-name { margin-bottom: var(--space-xs); }
+  .service-price {
+    display: inline-block; font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.06em; color: var(--accent);
+    background: rgba(46,125,196,0.08); padding: 4px 10px; border-radius: 2px;
+    margin-bottom: var(--space-md);
+  }
+  .service-desc { color: var(--text-mid); margin-bottom: var(--space-md); flex: 1; }
+  .service-deliverables { margin-bottom: var(--space-md); }
+  .service-deliverables-title {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-light);
+    margin-bottom: 10px;
+  }
+  .service-deliverable {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 5px 0; font-size: 0.85rem; color: var(--text-mid);
+  }
+  .service-deliverable::before {
+    content: '—'; color: var(--accent); flex-shrink: 0;
+    margin-top: 2px; font-size: 0.75rem;
+  }
+  .service-outcome {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--mist); border-left: 2px solid var(--accent);
+    font-size: 0.875rem; color: var(--text-mid); font-style: italic;
+    margin-bottom: var(--space-md); border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  .additional-services {
+    margin-top: var(--space-2xl); padding: var(--space-xl);
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue-mid) 100%);
+    border-radius: var(--radius-lg);
+  }
+  .additional-services-title { color: var(--white); margin-bottom: var(--space-lg); }
+  .additional-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); }
+  @media (max-width: 700px) { .additional-grid { grid-template-columns: 1fr; } }
+  .additional-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: var(--space-sm); background: rgba(255,255,255,0.06);
+    border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.08);
+  }
+  .additional-item-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-light); flex-shrink: 0; margin-top: 6px; }
+  .additional-item p { font-size: 0.875rem; color: rgba(255,255,255,0.75); line-height: 1.5; }
+
+  /* ===== CHALLENGES ===== */
+  .challenges { background: var(--mist); }
+  .challenge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-sm); margin-top: var(--space-lg); }
+  @media (max-width: 700px) { .challenge-grid { grid-template-columns: 1fr; } }
+  .challenge-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: var(--space-md); background: var(--white);
+    border: 1px solid var(--border-light); border-radius: var(--radius-lg);
+    transition: var(--transition);
+  }
+  .challenge-item:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+  .challenge-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(46,125,196,0.1); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .challenge-icon svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  .challenge-item p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.55; }
+  .challenges-close {
+    margin-top: var(--space-xl); padding: var(--space-lg);
+    border-left: 3px solid var(--navy); background: var(--white);
+  }
+  .challenges-close p { font-size: 1rem; color: var(--text-mid); font-style: italic; }
+
+  /* ===== APPROACH ===== */
+  .approach { background: var(--navy); }
+  .approach-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: var(--space-xl); }
+  @media (max-width: 700px) { .approach-steps { grid-template-columns: 1fr; } }
+  .approach-step {
+    padding: var(--space-xl); background: rgba(255,255,255,0.04);
+    position: relative; transition: var(--transition);
+  }
+  .approach-step:hover { background: rgba(255,255,255,0.07); }
+  .approach-step-num {
+    font-family: var(--font-display); font-size: 6rem; font-weight: 400;
+    color: rgba(255,255,255,0.06); line-height: 1; position: absolute;
+    top: var(--space-md); right: var(--space-md);
+    user-select: none; pointer-events: none;
+  }
+  .approach-step-label {
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold-light);
+    margin-bottom: var(--space-sm);
+  }
+  .approach-step-title { color: var(--white); margin-bottom: var(--space-sm); }
+  .approach-step-icon {
+    width: 48px; height: 48px; border-radius: var(--radius);
+    background: rgba(46,125,196,0.25); border: 1px solid rgba(46,125,196,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: var(--space-md);
+  }
+  .approach-step-icon svg { width: 24px; height: 24px; stroke: var(--accent-light); fill: none; stroke-width: 1.5; }
+  .approach-step p { font-size: 0.9rem; color: rgba(255,255,255,0.6); line-height: 1.65; }
+
+  /* ===== STAKEHOLDERS ===== */
+  .stakeholders { background: var(--white); }
+  .stakeholders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); align-items: center; }
+  @media (max-width: 800px) { .stakeholders-grid { grid-template-columns: 1fr; } }
+  .stakeholder-list { margin-top: var(--space-md); }
+  .stakeholder-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 0; border-bottom: 1px solid var(--border-light);
+  }
+  .stakeholder-item:last-child { border-bottom: none; }
+  .stakeholder-item-icon {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--mist); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .stakeholder-item-icon svg { width: 16px; height: 16px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  .stakeholder-item p { font-size: 0.9rem; color: var(--text-mid); font-weight: 400; }
+  .stakeholders-callout {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    border-radius: var(--radius-lg); padding: var(--space-xl);
+    position: relative; overflow: hidden;
+  }
+  .stakeholders-callout p {
+    font-size: 0.95rem; color: rgba(255,255,255,0.75); line-height: 1.7;
+    position: relative; z-index: 1;
+  }
+  .stakeholders-callout-quote {
+    font-family: var(--font-display); font-size: 8rem; font-weight: 400;
+    color: rgba(255,255,255,0.05); line-height: 1;
+    position: absolute; top: -20px; left: 16px; z-index: 0;
+  }
+
+  /* ===== OUTCOMES ===== */
+  .outcomes { background: var(--mist); }
+  .outcomes-intro { max-width: 700px; margin-bottom: var(--space-xl); color: var(--text-mid); }
+  .outcomes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+  @media (max-width: 900px) { .outcomes-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .outcomes-grid { grid-template-columns: 1fr; } }
+  .outcome-card {
+    background: var(--white); border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg); padding: var(--space-lg);
+    transition: var(--transition);
+  }
+  .outcome-card:hover { box-shadow: var(--shadow-md); border-color: var(--accent); }
+  .outcome-card-icon {
+    width: 44px; height: 44px; border-radius: var(--radius);
+    background: rgba(46,125,196,0.1);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: var(--space-md);
+  }
+  .outcome-card-icon svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  .outcome-card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; }
+
+  /* ===== CASE STUDY ===== */
+  .case-study { background: var(--white); }
+  .case-study-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue-mid) 100%);
+    border-radius: var(--radius-lg); padding: var(--space-xl) var(--space-2xl);
+    margin-bottom: var(--space-xl); position: relative; overflow: hidden;
+  }
+  .case-study-header::after {
+    content: 'CASE STUDY'; position: absolute; right: -20px; top: 50%; transform: translateY(-50%) rotate(90deg);
+    font-size: 5rem; font-family: var(--font-display); font-weight: 400;
+    color: rgba(255,255,255,0.04); letter-spacing: 0.1em; white-space: nowrap;
+    pointer-events: none;
+  }
+  .case-study-meta {
+    display: flex; gap: var(--space-md); flex-wrap: wrap;
+    margin-bottom: var(--space-md);
+  }
+  .case-study-tag {
+    font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold-light); background: rgba(184,148,63,0.15);
+    padding: 4px 12px; border-radius: 2px;
+  }
+  .case-study-title { color: var(--white); margin-bottom: var(--space-sm); }
+  .case-study-subtitle { color: rgba(255,255,255,0.6); font-size: 1rem; }
+  .case-study-body { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--space-2xl); }
+  @media (max-width: 900px) { .case-study-body { grid-template-columns: 1fr; } }
+  .case-study-section { margin-bottom: var(--space-xl); }
+  .case-study-section-title {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: var(--space-sm);
+    padding-bottom: var(--space-xs); border-bottom: 1px solid var(--border-light);
+  }
+  .case-study-section p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.7; margin-bottom: var(--space-sm); }
+  .case-study-list { list-style: none; }
+  .case-study-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 5px 0; font-size: 0.875rem; color: var(--text-mid);
+  }
+  .case-study-list li::before { content: '·'; color: var(--accent); font-size: 1.2rem; flex-shrink: 0; line-height: 1.4; }
+  .case-study-sidebar-card {
+    background: var(--mist); border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg); padding: var(--space-lg);
+    margin-bottom: var(--space-md);
+  }
+  .case-study-sidebar-card h4 {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-light); margin-bottom: var(--space-sm);
+  }
+  .outcome-pill {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 0; border-bottom: 1px solid var(--border-light);
+    font-size: 0.85rem; color: var(--text-mid);
+  }
+  .outcome-pill:last-child { border-bottom: none; }
+  .outcome-pill::before { content: '✓'; color: var(--accent); font-weight: 600; flex-shrink: 0; }
+
+  /* ===== WHO WE WORK WITH ===== */
+  .who { background: var(--mist); }
+  .who-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
+  @media (max-width: 900px) { .who-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 500px) { .who-grid { grid-template-columns: 1fr; } }
+  .who-card {
+    background: var(--white); border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg); padding: var(--space-md) var(--space-lg);
+    text-align: center; transition: var(--transition);
+  }
+  .who-card:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+  .who-card-icon {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--mist); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto var(--space-sm);
+  }
+  .who-card-icon svg { width: 24px; height: 24px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  .who-card h3 { font-size: 0.875rem; font-weight: 500; color: var(--navy); line-height: 1.4; }
+
+  /* ===== WHY US ===== */
+  .why { background: var(--white); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+  @media (max-width: 700px) { .why-grid { grid-template-columns: 1fr; } }
+  .why-item {
+    display: flex; gap: var(--space-md); padding: var(--space-lg);
+    border: 1px solid var(--border-light); border-radius: var(--radius-lg);
+    transition: var(--transition);
+  }
+  .why-item:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+  .why-item-icon {
+    width: 44px; height: 44px; border-radius: var(--radius);
+    background: rgba(46,125,196,0.1); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .why-item-icon svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  .why-item h3 { font-size: 0.95rem; font-weight: 500; color: var(--navy); margin-bottom: 6px; }
+  .why-item p { font-size: 0.875rem; color: var(--text-mid); line-height: 1.65; }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials { background: var(--mist); }
+  .testimonials-note {
+    display: inline-block; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); background: rgba(184,148,63,0.1); padding: 4px 12px;
+    border-radius: 2px; margin-bottom: var(--space-lg);
+  }
+  .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+  @media (max-width: 900px) { .testimonial-grid { grid-template-columns: 1fr; } }
+  .testimonial-card {
+    background: var(--white); border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg); padding: var(--space-xl);
+    position: relative; transition: var(--transition);
+  }
+  .testimonial-card:hover { box-shadow: var(--shadow-md); }
+  .testimonial-quote-mark {
+    font-family: var(--font-display); font-size: 5rem; line-height: 1;
+    color: var(--accent); opacity: 0.2; position: absolute; top: 10px; left: 20px;
+  }
+  .testimonial-text {
+    font-size: 0.9rem; color: var(--text-mid); line-height: 1.7;
+    font-style: italic; margin-bottom: var(--space-md); position: relative; z-index: 1;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .testimonial-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--fog); display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 1rem; color: var(--steel);
+    flex-shrink: 0;
+  }
+  .testimonial-name { font-weight: 500; font-size: 0.85rem; color: var(--navy); }
+  .testimonial-role { font-size: 0.75rem; color: var(--text-light); }
+  .placeholder-banner {
+    background: rgba(184,148,63,0.08); border: 1px dashed rgba(184,148,63,0.3);
+    padding: 8px 16px; border-radius: var(--radius); margin-bottom: var(--space-md);
+    font-size: 0.75rem; color: var(--gold); letter-spacing: 0.05em; text-align: center;
+  }
+
+  /* ===== CTA BANNER ===== */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--navy) 0%, #162d4a 50%, var(--navy) 100%);
+    position: relative; overflow: hidden;
+    padding: var(--space-2xl) 0;
+  }
+  .cta-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .cta-banner-inner {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-xl);
+    flex-wrap: wrap;
+  }
+  .cta-banner h2 { color: var(--white); max-width: 600px; }
+  .cta-banner p { color: rgba(255,255,255,0.6); margin-top: var(--space-xs); max-width: 600px; }
+  .cta-banner-accent { width: 60px; height: 3px; background: var(--gold); margin-bottom: var(--space-sm); }
+
+  /* ===== CONTACT ===== */
+  .contact { background: var(--mist); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--space-2xl); }
+  @media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-info-item {
+    display: flex; align-items: flex-start; gap: 14px; margin-bottom: var(--space-md);
+  }
+  .contact-info-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(46,125,196,0.1); border: 1px solid rgba(46,125,196,0.2);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .contact-info-icon svg { width: 16px; height: 16px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  .contact-info-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 2px; }
+  .contact-info-value { font-size: 0.9rem; color: var(--text-mid); }
+  .contact-form { background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: var(--space-xl); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); margin-bottom: var(--space-sm); }
+  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+  .form-group { margin-bottom: var(--space-sm); }
+  .form-label { display: block; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.04em; color: var(--text-mid); margin-bottom: 6px; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: 10px 14px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    font-family: var(--font-body); font-size: 0.875rem; color: var(--text);
+    background: var(--white); transition: var(--transition);
+    outline: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--accent); box-shadow: 0 0 0 3px rgba(46,125,196,0.1);
+  }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b8299' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
+  .form-submit { width: 100%; padding: 12px; margin-top: var(--space-sm); }
+
+  /* ===== FOOTER ===== */
+  .footer { background: var(--navy); color: rgba(255,255,255,0.6); }
+  .footer-main { padding: var(--space-2xl) 0; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--space-2xl); }
+  @media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr; gap: var(--space-lg); } }
+  .footer-brand { }
+  .footer-brand-name { font-family: var(--font-display); font-size: 1.1rem; color: var(--white); margin-bottom: 6px; }
+  .footer-brand-tag { font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-bottom: var(--space-md); line-height: 1.5; }
+  .footer-brand-reg { font-size: 0.75rem; color: rgba(255,255,255,0.3); line-height: 1.7; }
+  .footer-col-title { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: var(--space-md); }
+  .footer-link { display: block; font-size: 0.82rem; color: rgba(255,255,255,0.5); padding: 4px 0; transition: var(--transition); }
+  .footer-link:hover { color: rgba(255,255,255,0.85); }
+  .footer-divider { border-top: 1px solid rgba(255,255,255,0.08); }
+  .footer-bottom { padding: var(--space-md) 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm); }
+  .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+  .footer-accent-bar { height: 3px; background: linear-gradient(90deg, var(--accent), var(--gold), transparent); }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ===== UTILITIES ===== */
+  .mt-sm { margin-top: var(--space-sm); }
+  .mt-md { margin-top: var(--space-md); }
+  .mt-lg { margin-top: var(--space-lg); }
+  .mt-xl { margin-top: var(--space-xl); }
+  .mb-sm { margin-bottom: var(--space-sm); }
+  .mb-md { margin-bottom: var(--space-md); }
+  .gap-sm { gap: var(--space-sm); }
+  .flex { display: flex; }
+  .flex-col { flex-direction: column; }
+  .align-center { align-items: center; }
+  .wrap { flex-wrap: wrap; }
+
+  /* Active nav link */
+  .nav-link.active { color: white; }
+  .nav.scrolled .nav-link.active { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-mark">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        <div class="nav-logo-name">PCTC Ltd</div>
+        <div class="nav-logo-tag">Primary Care Transformation Consulting</div>
+      </div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#approach" class="nav-link">Our Approach</a>
+      <a href="#case-study" class="nav-link">Case Study</a>
+      <a href="#who" class="nav-link">Who We Work With</a>
+      <a href="#contact" class="nav-link nav-cta">Get in Touch</a>
+    </div>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-accent-line"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="hero-eyebrow-text">NHS Primary Care Specialist Consultancy</span>
+      </div>
+      <h1 class="display display-xl hero-headline">Primary Care<br>Digital Infrastructure<br>Delivery</h1>
+      <p class="body-lg hero-subheadline">
+        Specialist consultancy delivering digital infrastructure planning and HSCN connectivity advisory for GP practice mergers, relocations, and new primary care facilities.
+      </p>
+      <p class="body-md hero-support">
+        Supporting NHS organisations, GP practices, estates teams, and construction partners to ensure primary care sites are digitally ready and operational from day one.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Book a Consultation</a>
+        <a href="#services" class="btn btn-outline">View Services</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('intro').scrollIntoView({behavior:'smooth'})">
+    <span class="hero-scroll-text">Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- INTRO BAND -->
+<div class="intro-band">
+  <div class="container">
+    <div class="intro-band-inner">
+      <div class="intro-band-item"><div class="intro-band-dot"></div><span>HSCN Connectivity Advisory</span></div>
+      <div class="intro-band-item"><div class="intro-band-dot"></div><span>GP Practice Relocations</span></div>
+      <div class="intro-band-item"><div class="intro-band-dot"></div><span>Practice Merger Integration</span></div>
+      <div class="intro-band-item"><div class="intro-band-dot"></div><span>Digital Infrastructure Planning</span></div>
+      <div class="intro-band-item"><div class="intro-band-dot"></div><span>Stakeholder Coordination</span></div>
+      <div class="intro-band-item"><div class="intro-band-dot"></div><span>Risk &amp; Readiness Management</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- INTRO SECTION -->
+<section class="intro section" id="intro">
+  <div class="container">
+    <div class="intro-header reveal">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">Overview</span>
+      </div>
+      <h2 class="display display-lg section-title text-navy">Independent Technical Advisory for Primary Care</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="intro-columns">
+      <div class="intro-col">
+        <p class="body-lg text-mid reveal">
+          Primary Care Transformation Consulting Ltd provides specialist consultancy supporting NHS organisations with the planning and coordination of digital infrastructure for GP practice mergers, relocations, and new primary care facilities.
+        </p>
+        <p class="body-md text-mid reveal reveal-delay-1">
+          Modern primary care services depend on resilient, secure digital connectivity. When practices relocate, merge, or move into shared public buildings, integrating NHS network infrastructure within existing building environments can become technically complex.
+        </p>
+        <div class="intro-credential reveal reveal-delay-2">
+          <p>We act as an independent technical advisor, helping NHS organisations plan digital infrastructure, manage supplier coordination, and ensure primary care sites are ready to operate safely.</p>
+        </div>
+      </div>
+      <div class="intro-col">
+        <p class="body-md text-mid reveal">
+          Our consultancy provides independent technical advisory and infrastructure planning, ensuring that GP sites can establish secure Health and Social Care Network (HSCN) connectivity and appropriate digital infrastructure to support clinical services.
+        </p>
+        <p class="body-md text-mid reveal reveal-delay-1">
+          We work closely with GP practices, Primary Care Networks, Integrated Care Boards, estates teams, and construction partners to plan network environments, coordinate suppliers, and ensure infrastructure readiness before practices go live in new or merged facilities.
+        </p>
+        <div class="intro-highlight reveal reveal-delay-2">
+          <p>Our work supports primary care services to remain operational, connected, and clinically safe during periods of estate change and organisational transformation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="section-eyebrow reveal">
+          <div class="section-eyebrow-line"></div>
+          <span class="section-eyebrow-text">About Us</span>
+        </div>
+        <h2 class="display display-lg section-title text-navy reveal">NHS-Experienced. Infrastructure-Focused. Delivery-Led.</h2>
+        <div class="section-divider reveal"></div>
+        <p class="body-md text-mid mt-lg reveal">
+          Primary Care Transformation Consulting Ltd is a specialist consultancy focused on supporting NHS organisations through complex primary care change programmes.
+        </p>
+        <p class="body-md text-mid mt-md reveal">
+          We bring together deep NHS experience, strong programme leadership, and specialist knowledge of digital infrastructure to support GP practice mergers, relocations, estate changes, and clinical system integration.
+        </p>
+        <p class="body-md text-mid mt-md reveal">
+          Our approach is practical, strategic, and delivery-focused. We work closely with healthcare leaders to ensure that digital infrastructure is aligned with operational needs, patient safety requirements, and long-term transformation goals.
+        </p>
+        <p class="body-md text-mid mt-md reveal">
+          We understand that when practices merge, relocate, or redesign services, digital systems must work seamlessly. Our role is to help organisations plan, coordinate, and deliver these changes with confidence.
+        </p>
+        <ul class="about-strengths mt-lg">
+          <li class="about-strength reveal">
+            <div class="about-strength-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="white" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p>NHS primary care transformation expertise</p>
+          </li>
+          <li class="about-strength reveal reveal-delay-1">
+            <div class="about-strength-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="white" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p>Digital infrastructure and clinical systems focus</p>
+          </li>
+          <li class="about-strength reveal reveal-delay-2">
+            <div class="about-strength-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="white" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p>Experience supporting complex change programmes</p>
+          </li>
+          <li class="about-strength reveal reveal-delay-3">
+            <div class="about-strength-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="white" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p>Strategic and operational delivery perspective</p>
+          </li>
+          <li class="about-strength reveal reveal-delay-4">
+            <div class="about-strength-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="white" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p>Trusted support for technology-enabled service transformation</p>
+          </li>
+        </ul>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-visual-stat">
+          <div class="display display-md" style="color:white">HSCN Advisory</div>
+          <p>Health and Social Care Network connectivity planning for complex building environments</p>
+        </div>
+        <div class="about-visual-stat">
+          <div class="display display-md" style="color:white">Multi-Stakeholder Coordination</div>
+          <p>Independent coordination between GP practices, ICBs, estates, contractors, and suppliers</p>
+        </div>
+        <div class="about-visual-stat">
+          <div class="display display-md" style="color:white">Day-One Readiness</div>
+          <p>Infrastructure and clinical systems operational from the moment services go live</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services section" id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">Services</span>
+      </div>
+      <h2 class="display display-lg section-title text-navy">Specialist Consultancy Packages</h2>
+      <div class="section-divider"></div>
+      <p class="body-lg section-lead text-mid mt-md">Structured advisory packages designed to meet the specific needs of NHS primary care organisations at different stages of estate transformation and digital change.</p>
+    </div>
+
+    <div class="grid-3 mt-xl">
+      <!-- Service 1 -->
+      <div class="service-card reveal">
+        <div class="service-number">01</div>
+        <h3 class="display display-sm service-name text-navy">Primary Care Digital Infrastructure Health Check</h3>
+        <span class="service-price">£5,000 – £8,000</span>
+        <p class="body-md service-desc">An independent assessment of a GP practice's current IT and digital environment, designed to identify risks, improvement opportunities, and infrastructure priorities.</p>
+        <div class="service-deliverables">
+          <div class="service-deliverables-title">Deliverables</div>
+          <div class="service-deliverable">Network infrastructure review</div>
+          <div class="service-deliverable">Wi-Fi and connectivity assessment</div>
+          <div class="service-deliverable">Broadband review</div>
+          <div class="service-deliverable">Clinical system environment review</div>
+          <div class="service-deliverable">Cyber and operational risk observations</div>
+          <div class="service-deliverable">Hardware lifecycle and upgrade considerations</div>
+          <div class="service-deliverable">Digital infrastructure report</div>
+          <div class="service-deliverable">Risk register</div>
+          <div class="service-deliverable">12–24 month roadmap</div>
+        </div>
+        <div class="service-outcome">Ideal for practices that need a clear view of their current digital position and a practical upgrade roadmap.</div>
+        <a href="#contact" class="btn-ghost">Enquire about this service <span class="arrow">→</span></a>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-card reveal reveal-delay-1" style="border-top: 3px solid var(--accent);">
+        <div class="service-number">02</div>
+        <h3 class="display display-sm service-name text-navy">GP Practice Digital Infrastructure Advisory for Relocations</h3>
+        <span class="service-price">£8,500 – £15,000</span>
+        <p class="body-md service-desc">A structured consultancy package to support the digital planning and technical readiness of GP practice relocations, helping reduce operational risk and avoid disruption to patient services.</p>
+        <div class="service-deliverables">
+          <div class="service-deliverables-title">Deliverables</div>
+          <div class="service-deliverable">Digital infrastructure design review for the new site</div>
+          <div class="service-deliverable">Network and Wi-Fi planning</div>
+          <div class="service-deliverable">HSCN advisory planning</div>
+          <div class="service-deliverable">Guidance on supplier selection</div>
+          <div class="service-deliverable">Advice on router placement within the site</div>
+          <div class="service-deliverable">Clinical system cutover planning</div>
+          <div class="service-deliverable">Supplier coordination planning</div>
+          <div class="service-deliverable">Relocation readiness plan</div>
+          <div class="service-deliverable">Migration timeline</div>
+          <div class="service-deliverable">Risk mitigation plan</div>
+        </div>
+        <div class="service-outcome">Ideal for practices preparing to move premises and needing confidence that digital services will be ready on day one.</div>
+        <a href="#contact" class="btn-ghost">Enquire about this service <span class="arrow">→</span></a>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-number">03</div>
+        <h3 class="display display-sm service-name text-navy">GP Merger Digital Integration Assessment</h3>
+        <span class="service-price">£9,500 – £18,000</span>
+        <p class="body-md service-desc">A specialist consultancy package designed to support the digital integration of merging GP practices and ensure continuity of clinical services during organisational change.</p>
+        <div class="service-deliverables">
+          <div class="service-deliverables-title">Deliverables</div>
+          <div class="service-deliverable">Infrastructure comparison across practices</div>
+          <div class="service-deliverable">Clinical systems compatibility assessment</div>
+          <div class="service-deliverable">Data migration risk review</div>
+          <div class="service-deliverable">User access and workstation planning</div>
+          <div class="service-deliverable">Network integration planning</div>
+          <div class="service-deliverable">Digital integration report</div>
+          <div class="service-deliverable">Migration roadmap</div>
+          <div class="service-deliverable">Implementation timeline</div>
+        </div>
+        <div class="service-outcome">Ideal for practices, PCNs, and NHS organisations managing GP mergers or service consolidation.</div>
+        <a href="#contact" class="btn-ghost">Enquire about this service <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <!-- Additional Services -->
+    <div class="additional-services reveal mt-xl">
+      <h3 class="display display-sm additional-services-title text-white">Additional Consultancy Support</h3>
+      <p style="color:rgba(255,255,255,0.55); font-size:0.875rem; margin-bottom: var(--space-lg);">Beyond our core packages, we provide flexible advisory support across a range of primary care digital infrastructure needs.</p>
+      <div class="additional-grid">
+        <div class="additional-item"><div class="additional-item-dot"></div><p>Primary care estate digital strategy</p></div>
+        <div class="additional-item"><div class="additional-item-dot"></div><p>Programme assurance for transformation initiatives</p></div>
+        <div class="additional-item"><div class="additional-item-dot"></div><p>Digital readiness reviews for new primary care hubs</p></div>
+        <div class="additional-item"><div class="additional-item-dot"></div><p>Strategic advisory support for ICBs and PCNs</p></div>
+        <div class="additional-item"><div class="additional-item-dot"></div><p>Supplier coordination and infrastructure procurement support</p></div>
+        <div class="additional-item"><div class="additional-item-dot"></div><p>Infrastructure risk and readiness reviews</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHALLENGES -->
+<section class="challenges section" id="challenges">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">Typical Challenges</span>
+      </div>
+      <h2 class="display display-lg section-title text-navy">Infrastructure Challenges We Help Solve</h2>
+      <div class="section-divider"></div>
+      <p class="body-md section-lead text-mid mt-md">Primary care estate projects often involve complex technical and organisational challenges. We support organisations in resolving issues such as:</p>
+    </div>
+
+    <div class="challenge-grid">
+      <div class="challenge-item reveal">
+        <div class="challenge-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p>Establishing HSCN connectivity within council-owned or shared public buildings</p>
+      </div>
+      <div class="challenge-item reveal reveal-delay-1">
+        <div class="challenge-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="8" y1="21" x2="16" y2="21" stroke-linecap="round"/><line x1="12" y1="17" x2="12" y2="21" stroke-linecap="round"/></svg>
+        </div>
+        <p>Designing network infrastructure for newly built or refurbished GP premises</p>
+      </div>
+      <div class="challenge-item reveal reveal-delay-2">
+        <div class="challenge-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-linecap="round"/><polyline points="12 6 12 12 16 14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p>Implementing temporary connectivity solutions during estate transitions</p>
+      </div>
+      <div class="challenge-item reveal reveal-delay-3">
+        <div class="challenge-icon">
+          <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6" stroke-linecap="round"/><line x1="8" y1="12" x2="21" y2="12" stroke-linecap="round"/><line x1="8" y1="18" x2="21" y2="18" stroke-linecap="round"/><line x1="3" y1="6" x2="3.01" y2="6" stroke-linecap="round"/><line x1="3" y1="12" x2="3.01" y2="12" stroke-linecap="round"/><line x1="3" y1="18" x2="3.01" y2="18" stroke-linecap="round"/></svg>
+        </div>
+        <p>Coordinating infrastructure suppliers during relocation projects</p>
+      </div>
+      <div class="challenge-item reveal">
+        <div class="challenge-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p>Managing digital infrastructure risks ahead of practice go-live</p>
+      </div>
+      <div class="challenge-item reveal reveal-delay-1">
+        <div class="challenge-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M6.48 8a2 2 0 00-1.76 2.98L8 18h8l3.28-7.02A2 2 0 0017.52 8z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p>Aligning estates, digital, and commissioning requirements during transformation programmes</p>
+      </div>
+      <div class="challenge-item reveal reveal-delay-2">
+        <div class="challenge-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p>Supporting procurement decisions for connectivity and infrastructure providers</p>
+      </div>
+      <div class="challenge-item reveal reveal-delay-3">
+        <div class="challenge-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <p>Advising on infrastructure layouts and equipment placement within operational healthcare settings</p>
+      </div>
+    </div>
+
+    <div class="challenges-close reveal mt-xl">
+      <p>Our role is to ensure the technical, operational, and stakeholder requirements are aligned so that practices can transition without disruption to patient services.</p>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach section" id="approach">
+  <div class="container">
+    <div class="section-header section-header-centered reveal">
+      <div class="section-eyebrow" style="justify-content:center">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text" style="color:rgba(255,255,255,0.5)">Methodology</span>
+        <div class="section-eyebrow-line"></div>
+      </div>
+      <h2 class="display display-lg section-title text-white">Our Approach</h2>
+      <div class="section-divider" style="background:var(--gold);"></div>
+      <p class="body-lg section-lead" style="color:rgba(255,255,255,0.55); margin-top:var(--space-sm);">A structured, three-stage methodology that moves from assessment through to delivery — ensuring every engagement is grounded in evidence, aligned to NHS standards, and operationally ready.</p>
+    </div>
+
+    <div class="approach-steps">
+      <div class="approach-step reveal">
+        <div class="approach-step-num">01</div>
+        <div class="approach-step-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="approach-step-label">Stage One</div>
+        <h3 class="display display-sm approach-step-title">Assess</h3>
+        <p>We begin with a structured assessment of the existing digital environment, including network infrastructure, connectivity, clinical systems, and operational dependencies across the practice or estate.</p>
+      </div>
+      <div class="approach-step reveal reveal-delay-2">
+        <div class="approach-step-num">02</div>
+        <div class="approach-step-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <div class="approach-step-label">Stage Two</div>
+        <h3 class="display display-sm approach-step-title">Plan</h3>
+        <p>We develop a practical infrastructure and migration plan that aligns with NHS standards, HSCN connectivity requirements, building constraints, supplier capabilities, and project timelines.</p>
+      </div>
+      <div class="approach-step reveal reveal-delay-3">
+        <div class="approach-step-num">03</div>
+        <div class="approach-step-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="approach-step-label">Stage Three</div>
+        <h3 class="display display-sm approach-step-title">Deliver</h3>
+        <p>We coordinate with technical teams, estates partners, and infrastructure suppliers to ensure the digital environment is implemented safely and that services are operational from day one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAKEHOLDERS -->
+<section class="stakeholders section" id="stakeholders">
+  <div class="container">
+    <div class="stakeholders-grid">
+      <div>
+        <div class="section-eyebrow reveal">
+          <div class="section-eyebrow-line"></div>
+          <span class="section-eyebrow-text">Stakeholder Coordination</span>
+        </div>
+        <h2 class="display display-lg section-title text-navy reveal">Coordinating Complex Stakeholder Environments</h2>
+        <div class="section-divider reveal"></div>
+        <p class="body-md text-mid mt-lg reveal">Primary care infrastructure projects often involve multiple organisations and technical teams working together within tight timelines. We provide independent technical coordination between stakeholders including:</p>
+        <div class="stakeholder-list">
+          <div class="stakeholder-item reveal">
+            <div class="stakeholder-item-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+            <p>GP practices and Primary Care Networks</p>
+          </div>
+          <div class="stakeholder-item reveal reveal-delay-1">
+            <div class="stakeholder-item-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+            <p>Integrated Care Boards and NHS commissioning teams</p>
+          </div>
+          <div class="stakeholder-item reveal reveal-delay-1">
+            <div class="stakeholder-item-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <p>Estates and capital programme teams</p>
+          </div>
+          <div class="stakeholder-item reveal reveal-delay-2">
+            <div class="stakeholder-item-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <p>Local authority IT departments</p>
+          </div>
+          <div class="stakeholder-item reveal reveal-delay-2">
+            <div class="stakeholder-item-icon"><svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></div>
+            <p>Building architects and healthcare design consultants</p>
+          </div>
+          <div class="stakeholder-item reveal reveal-delay-3">
+            <div class="stakeholder-item-icon"><svg viewBox="0 0 24 24"><path d="M2 20h20M5 20V8l7-6 7 6v12"/><path d="M9 20v-5h6v5"/></svg></div>
+            <p>Property developers and construction contractors</p>
+          </div>
+          <div class="stakeholder-item reveal reveal-delay-3">
+            <div class="stakeholder-item-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+            <p>Connectivity and infrastructure suppliers</p>
+          </div>
+          <div class="stakeholder-item reveal reveal-delay-4">
+            <div class="stakeholder-item-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+            <p>Finance and procurement teams</p>
+          </div>
+        </div>
+      </div>
+      <div class="stakeholders-callout reveal">
+        <div class="stakeholders-callout-quote">"</div>
+        <p>Our role is to help align technical requirements, supplier capabilities, building constraints, and operational needs to ensure the practice can transition safely with minimal disruption to patient services.</p>
+        <p style="margin-top:var(--space-lg); color:rgba(255,255,255,0.5); font-size:0.8rem; letter-spacing:0.05em;">— Independent technical coordination, from assessment through to go-live</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="outcomes section" id="outcomes">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">Outcomes</span>
+      </div>
+      <h2 class="display display-lg section-title text-navy">Outcomes We Deliver</h2>
+      <div class="section-divider"></div>
+    </div>
+    <p class="outcomes-intro body-lg reveal">Our consultancy focuses on ensuring primary care sites are technically ready to support safe and reliable clinical services. Typical outcomes include:</p>
+    <div class="outcomes-grid">
+      <div class="outcome-card reveal">
+        <div class="outcome-card-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p>Secure HSCN connectivity established within complex building environments, including shared and council-owned properties</p>
+      </div>
+      <div class="outcome-card reveal reveal-delay-1">
+        <div class="outcome-card-icon"><svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></div>
+        <p>Clear infrastructure planning for relocated or merged GP practices, with documented designs and migration timelines</p>
+      </div>
+      <div class="outcome-card reveal reveal-delay-2">
+        <div class="outcome-card-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <p>Independent advice on selecting appropriate infrastructure suppliers, reducing procurement risk for NHS organisations</p>
+      </div>
+      <div class="outcome-card reveal reveal-delay-1">
+        <div class="outcome-card-icon"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <p>Reduced technical risk during primary care estate transitions through structured risk management and contingency planning</p>
+      </div>
+      <div class="outcome-card reveal reveal-delay-2">
+        <div class="outcome-card-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <p>Effective coordination between digital, estates, and construction teams, ensuring aligned delivery across all workstreams</p>
+      </div>
+      <div class="outcome-card reveal reveal-delay-3">
+        <div class="outcome-card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <p>GP practices able to operate fully from new premises from day one, with all digital services tested and confirmed before go-live</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section class="case-study section" id="case-study">
+  <div class="container">
+    <div class="section-eyebrow reveal">
+      <div class="section-eyebrow-line"></div>
+      <span class="section-eyebrow-text">Case Study</span>
+    </div>
+    <div class="case-study-header reveal">
+      <div class="case-study-meta">
+        <span class="case-study-tag">GP Relocation</span>
+        <span class="case-study-tag">Multi-Practice</span>
+        <span class="case-study-tag">HSCN Connectivity</span>
+        <span class="case-study-tag">Digital Infrastructure Transition</span>
+      </div>
+      <h2 class="display display-lg case-study-title">Chiswick Health Centre<br>Redevelopment Programme</h2>
+      <p class="case-study-subtitle">GP Practice Relocation and Digital Infrastructure Transition — Three Practices</p>
+    </div>
+
+    <div class="case-study-body">
+      <div class="case-study-main">
+        <div class="case-study-section reveal">
+          <div class="case-study-section-title">Project Overview</div>
+          <p>Primary Care Transformation Consulting Ltd provided technical oversight and infrastructure coordination for the relocation of three GP practices as part of the major redevelopment of Chiswick Health Centre.</p>
+          <p>The project involved temporarily relocating the practices to an alternative site in Stamford Brook while the original health centre underwent a full redevelopment and rebuild.</p>
+          <p>The key objective was to ensure that digital systems, network infrastructure, and clinical connectivity remained operational throughout the transition, allowing GP services to continue with minimal disruption to patient care.</p>
+        </div>
+
+        <div class="case-study-section reveal">
+          <div class="case-study-section-title">Project Scope</div>
+          <p>The programme required the coordinated relocation of multiple GP practices and their digital infrastructure while maintaining operational clinical services. Responsibilities included:</p>
+          <ul class="case-study-list">
+            <li>Planning and coordination of IT infrastructure relocation</li>
+            <li>Managing the shutdown and reactivation of HSCN connectivity</li>
+            <li>Coordinating infrastructure engineers and internal IT teams</li>
+            <li>Supporting business case development for IT infrastructure funding</li>
+            <li>Liaising with estates teams, contractors, and technical suppliers</li>
+            <li>Managing risks associated with system downtime during relocation</li>
+            <li>Ensuring clinical systems were operational when services resumed</li>
+          </ul>
+        </div>
+
+        <div class="case-study-section reveal">
+          <div class="case-study-section-title">Planning and Preparation</div>
+          <p>A significant amount of preparation was required before the relocation could take place. This included extensive discussions with stakeholders across estates, digital teams, practice leadership, and project partners to ensure that the necessary IT infrastructure funding and technical planning were approved as part of the wider redevelopment programme.</p>
+          <p>The infrastructure planning ensured that the temporary relocation site would be capable of supporting secure NHS connectivity and clinical system access for all three practices.</p>
+        </div>
+
+        <div class="case-study-section reveal">
+          <div class="case-study-section-title">Relocation Execution</div>
+          <p>To minimise disruption to primary care services, the relocation was carefully scheduled outside normal clinical operating hours. The relocation process included:</p>
+          <ul class="case-study-list">
+            <li>Coordinated shutdown of the HSCN connection at the original site</li>
+            <li>Removal of IT equipment by specialist engineers</li>
+            <li>Overnight transport and installation at the temporary Stamford Brook location</li>
+            <li>Configuration and activation of network infrastructure and Wi-Fi services</li>
+            <li>Enabling HSCN connectivity at the new site</li>
+          </ul>
+          <p>All physical infrastructure relocation work took place on a Friday afternoon through to late evening, allowing the practices to resume normal clinical operations on Monday.</p>
+        </div>
+
+        <div class="case-study-section reveal">
+          <div class="case-study-section-title">Managing Challenges</div>
+          <p>Large infrastructure transitions inevitably involve operational and technical challenges. During the project, challenges included a temporary issue with HSCN connectivity activation at the new site, which required coordination with the connectivity provider to resolve, as well as managing expectations from practice staff regarding equipment availability and system readiness.</p>
+          <p>Through clear communication, coordination with suppliers, and careful management of stakeholder expectations, these challenges were resolved without impacting patient services.</p>
+        </div>
+
+        <div class="case-study-section reveal">
+          <div class="case-study-section-title">Return to the Redeveloped Health Centre</div>
+          <p>After approximately two years, once the new health centre building had been completed, the three GP practices were relocated back to the newly constructed facility. This phase again required infrastructure planning for the new building, coordination with technical teams to deploy the required digital infrastructure, planning HSCN connectivity for the new facility, and coordinating the relocation of IT systems from the temporary site back to the new premises.</p>
+          <p>The new health centre was successfully brought online with full digital infrastructure in place to support the returning practices.</p>
+        </div>
+
+        <div class="case-study-section reveal">
+          <div class="case-study-section-title">Key Lessons</div>
+          <p>Primary care estate redevelopment projects require careful coordination between digital infrastructure teams, estates partners, suppliers, and clinical stakeholders. Effective planning, stakeholder communication, and risk management are essential to ensure that GP practices remain operational throughout periods of major change.</p>
+        </div>
+      </div>
+
+      <div class="case-study-sidebar">
+        <div class="case-study-sidebar-card reveal">
+          <h4>Project Outcomes</h4>
+          <div class="outcome-pill">Continuity of clinical services during temporary relocation</div>
+          <div class="outcome-pill">Secure HSCN connectivity at both temporary and new facilities</div>
+          <div class="outcome-pill">Coordinated infrastructure deployment across multiple practices</div>
+          <div class="outcome-pill">Minimal disruption to patients accessing GP services</div>
+          <div class="outcome-pill">Modernised digital environment in the rebuilt health centre</div>
+        </div>
+
+        <div class="case-study-sidebar-card reveal">
+          <h4>Post-Move Support</h4>
+          <p style="font-size:0.875rem; color:var(--text-mid); line-height:1.65;">Following the relocation, on-site IT floor-walking support was provided to ensure that all systems were functioning correctly and that clinical staff could access their systems without disruption. This support helped quickly resolve minor issues and ensured staff confidence in the new environment.</p>
+        </div>
+
+        <div class="case-study-sidebar-card reveal" style="background:var(--navy); border-color:var(--navy);">
+          <h4 style="color:rgba(255,255,255,0.4)">Project Type</h4>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+            <span style="font-size:0.8rem; color:rgba(255,255,255,0.7)">Multi-site GP relocation</span>
+            <span style="font-size:0.8rem; color:rgba(255,255,255,0.7)">Temporary site deployment</span>
+            <span style="font-size:0.8rem; color:rgba(255,255,255,0.7)">HSCN connectivity management</span>
+            <span style="font-size:0.8rem; color:rgba(255,255,255,0.7)">Return migration to new build</span>
+            <span style="font-size:0.8rem; color:rgba(255,255,255,0.7)">Full infrastructure coordination</span>
+          </div>
+        </div>
+
+        <div style="margin-top:var(--space-lg);" class="reveal">
+          <a href="#contact" class="btn btn-primary" style="width:100%; justify-content:center;">Discuss a Similar Project</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE WORK WITH -->
+<section class="who section" id="who">
+  <div class="container">
+    <div class="section-header section-header-centered reveal">
+      <div class="section-eyebrow" style="justify-content:center">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">Clients &amp; Partners</span>
+        <div class="section-eyebrow-line"></div>
+      </div>
+      <h2 class="display display-lg section-title text-navy">Who We Work With</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="who-grid mt-xl">
+      <div class="who-card reveal">
+        <div class="who-card-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+        <h3>GP Practices</h3>
+      </div>
+      <div class="who-card reveal reveal-delay-1">
+        <div class="who-card-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <h3>Primary Care Networks</h3>
+      </div>
+      <div class="who-card reveal reveal-delay-2">
+        <div class="who-card-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <h3>Integrated Care Boards</h3>
+      </div>
+      <div class="who-card reveal reveal-delay-3">
+        <div class="who-card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>NHS Digital &amp; Estates Teams</h3>
+      </div>
+      <div class="who-card reveal">
+        <div class="who-card-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h3>NHS Commissioning Teams</h3>
+      </div>
+      <div class="who-card reveal reveal-delay-1">
+        <div class="who-card-icon"><svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></div>
+        <h3>Healthcare Architects &amp; Estate Consultants</h3>
+      </div>
+      <div class="who-card reveal reveal-delay-2">
+        <div class="who-card-icon"><svg viewBox="0 0 24 24"><path d="M2 20h20M5 20V8l7-6 7 6v12"/><path d="M9 20v-5h6v5"/></svg></div>
+        <h3>Property Developers Delivering Healthcare Facilities</h3>
+      </div>
+      <div class="who-card reveal reveal-delay-3">
+        <div class="who-card-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>Building Contractors Supporting Healthcare Projects</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why section" id="why">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">Why Choose Us</span>
+      </div>
+      <h2 class="display display-lg section-title text-navy">Why Organisations Work With Us</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="why-grid mt-xl">
+      <div class="why-item reveal">
+        <div class="why-item-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <div>
+          <h3>Deep NHS Primary Care Understanding</h3>
+          <p>We have genuine expertise in NHS primary care environments, understanding how GP practices, PCNs, and ICBs operate — and what's at stake when digital infrastructure fails.</p>
+        </div>
+      </div>
+      <div class="why-item reveal reveal-delay-1">
+        <div class="why-item-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg></div>
+        <div>
+          <h3>Specialist Digital Infrastructure Focus</h3>
+          <p>Our specialist focus on digital infrastructure for GP estates sets us apart from generalist consultancies — we understand HSCN, network environments, and clinical system dependencies in depth.</p>
+        </div>
+      </div>
+      <div class="why-item reveal reveal-delay-2">
+        <div class="why-item-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div>
+          <h3>Complex Stakeholder Navigation</h3>
+          <p>We have experience navigating the complex multi-stakeholder environments inherent in NHS estate projects, providing clear, independent coordination between disparate teams and organisations.</p>
+        </div>
+      </div>
+      <div class="why-item reveal reveal-delay-3">
+        <div class="why-item-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+        <div>
+          <h3>Practical, Delivery-Focused Advisory</h3>
+          <p>Our advice is grounded in delivery. We produce practical plans, risk registers, and migration timelines — not abstract strategy documents — ensuring clients have what they need to act.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-item-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div>
+          <h3>Strong Coordination Across All Partners</h3>
+          <p>We act as the connecting thread between digital, estates, construction, and infrastructure partners — ensuring everyone is aligned, accountable, and working towards the same outcomes.</p>
+        </div>
+      </div>
+      <div class="why-item reveal reveal-delay-1">
+        <div class="why-item-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <div>
+          <h3>Independent, Vendor-Neutral Advice</h3>
+          <p>We are not a supplier, reseller, or installer. Our independence means our advice is always in the best interests of the NHS organisation — never influenced by commercial supplier relationships.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials section" id="testimonials">
+  <div class="container">
+    <div class="section-header section-header-centered reveal">
+      <div class="section-eyebrow" style="justify-content:center">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">Testimonials</span>
+        <div class="section-eyebrow-line"></div>
+      </div>
+      <h2 class="display display-lg section-title text-navy">What Clients Say</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="placeholder-banner reveal">⚠ Placeholder content — replace with actual client testimonials before publishing</div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-quote-mark">"</div>
+        <p class="testimonial-text">The independent advisory we received was invaluable during our practice relocation. Having a specialist who understood both the NHS environment and the technical infrastructure requirements gave us real confidence throughout the project.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JM</div>
+          <div>
+            <div class="testimonial-name">[Practice Manager Name]</div>
+            <div class="testimonial-role">[GP Practice], [Location] — Placeholder</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-quote-mark">"</div>
+        <p class="testimonial-text">The infrastructure planning and stakeholder coordination provided through this engagement helped us avoid significant risk during a complex merger. The team understood our digital environment in a way that generalist consultancies simply don't.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AT</div>
+          <div>
+            <div class="testimonial-name">[Director of Estates Name]</div>
+            <div class="testimonial-role">[NHS Organisation] — Placeholder</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-quote-mark">"</div>
+        <p class="testimonial-text">Working with a genuinely independent technical advisor who could coordinate across our estates, IT, and construction teams made a substantial difference to the programme. The HSCN planning alone saved us months of uncertainty.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SP</div>
+          <div>
+            <div class="testimonial-name">[ICB Digital Lead Name]</div>
+            <div class="testimonial-role">[Integrated Care Board] — Placeholder</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner" id="cta">
+  <div class="container">
+    <div class="cta-banner-inner">
+      <div class="reveal">
+        <div class="cta-banner-accent"></div>
+        <h2 class="display display-md">Planning a GP relocation, merger, or new primary care site?</h2>
+        <p class="body-md">Talk to us about digital infrastructure readiness, HSCN advisory, supplier coordination, and reducing operational risk.</p>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <a href="#contact" class="btn btn-primary" style="font-size:0.95rem; padding:1rem 2.25rem;">Arrange a Consultation</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact section" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">Get in Touch</span>
+      </div>
+      <h2 class="display display-lg section-title text-navy">Let's Discuss Your Next Primary Care Transformation Project</h2>
+      <div class="section-divider"></div>
+      <p class="body-md section-lead text-mid mt-md">If you are planning a GP practice merger, relocation, or digital infrastructure change programme, we would be pleased to discuss how we can support your organisation.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-item reveal">
+          <div class="contact-info-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <div class="contact-info-value">[<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="52373f333b3e12223126313d3c21273e263b3c357c313d7c2739">[email&#160;protected]</a>] — Placeholder</div>
+          </div>
+        </div>
+        <div class="contact-info-item reveal reveal-delay-1">
+          <div class="contact-info-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 8.18 2 2 0 012 6.02L5.01 3a2 2 0 012.98.2l2.5 3.01a2 2 0 01-.45 2.76L8.4 10.21a16 16 0 006.39 6.39l1.44-1.64a2 2 0 012.76-.45l3.01 2.5a2 2 0 01.2 2.91z"/></svg></div>
+          <div>
+            <div class="contact-info-label">Phone</div>
+            <div class="contact-info-value">[+44 (0)XXXX XXXXXX] — Placeholder</div>
+          </div>
+        </div>
+        <div class="contact-info-item reveal reveal-delay-2">
+          <div class="contact-info-icon"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+          <div>
+            <div class="contact-info-label">LinkedIn</div>
+            <div class="contact-info-value">[linkedin.com/company/pctc-ltd] — Placeholder</div>
+          </div>
+        </div>
+        <div class="contact-info-item reveal reveal-delay-3">
+          <div class="contact-info-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <div class="contact-info-label">Registered Office</div>
+            <div class="contact-info-value">[Company Registration Address] — Placeholder</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <h3 class="display display-sm text-navy mb-md">Send an Enquiry</h3>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input type="text" class="form-input" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Organisation *</label>
+              <input type="text" class="form-input" placeholder="Organisation name" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" class="form-input" placeholder="your@email.nhs.uk" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-input" placeholder="Contact number">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Project Type</label>
+            <select class="form-select">
+              <option value="">Please select a project type</option>
+              <option>GP Practice Relocation</option>
+              <option>GP Practice Merger / Digital Integration</option>
+              <option>Digital Infrastructure Health Check</option>
+              <option>New Primary Care Hub</option>
+              <option>HSCN Advisory</option>
+              <option>ICB / PCN Strategic Advisory</option>
+              <option>Other / General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Please briefly describe your project or enquiry..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">Submit Enquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer-accent-bar"></div>
+<footer class="footer">
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <div class="nav-logo-mark"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" fill="none" stroke-width="1.5"/></svg></div>
+            <div class="footer-brand-name">Primary Care Transformation Consulting Ltd</div>
+          </div>
+          <div class="footer-brand-tag">Specialist consultancy for NHS primary care digital infrastructure and transformation</div>
+          <div class="footer-brand-reg">
+            Company Registration No: [XXXXXXXX] — Placeholder<br>
+            Registered Office: [Address Line 1, Address Line 2, Postcode] — Placeholder<br>
+            Registered in England &amp; Wales
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Services</div>
+          <a href="#services" class="footer-link">Digital Infrastructure Health Check</a>
+          <a href="#services" class="footer-link">GP Relocation Advisory</a>
+          <a href="#services" class="footer-link">Merger Integration Assessment</a>
+          <a href="#services" class="footer-link">HSCN Connectivity Advisory</a>
+          <a href="#services" class="footer-link">Additional Advisory Support</a>
+        </div>
+        <div>
+          <div class="footer-col-title">Organisation</div>
+          <a href="#about" class="footer-link">About Us</a>
+          <a href="#approach" class="footer-link">Our Approach</a>
+          <a href="#case-study" class="footer-link">Case Study</a>
+          <a href="#who" class="footer-link">Who We Work With</a>
+          <a href="#contact" class="footer-link">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2025 Primary Care Transformation Consulting Ltd. All rights reserved.</p>
+      <p>Independent technical advisory for NHS primary care digital infrastructure</p>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const NAV_HEIGHT = 80;
+
+  // ── Nav scroll state ──────────────────────────────────────
+  const nav = document.getElementById('mainNav');
+  function updateNav() {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // ── Mobile menu ───────────────────────────────────────────
+  function toggleMenu() {
+    nav.classList.toggle('nav-mobile-open');
+  }
+
+  // ── Smooth-scroll all anchor links with nav offset ────────
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function (e) {
+      const id = this.getAttribute('href').slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - NAV_HEIGHT;
+      window.scrollTo({ top, behavior: 'smooth' });
+      nav.classList.remove('nav-mobile-open');
+    });
+  });
+
+  // ── Scroll reveal ─────────────────────────────────────────
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ── Active nav highlight ──────────────────────────────────
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+  function updateActiveLink() {
+    let current = '';
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - NAV_HEIGHT - 10) {
+        current = section.id;
+      }
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
+
+  // ── Form handler (placeholder — wire up to backend) ───────
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    const original = btn.textContent;
+    btn.textContent = 'Enquiry Submitted ✓';
+    btn.style.background = '#2a7d4f';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 3500);
+  }
+</script>
+
+<!--
+=============================================================
+CREATIVE DIRECTION NOTES
+=============================================================
+
+HERO IMAGE DIRECTION:
+The hero section uses a premium CSS gradient with a grid
+overlay to suggest architecture and technical infrastructure.
+For a real photograph, commission or license imagery showing:
+  - A modern, light-filled primary care health centre lobby
+    (architectural, not clinical — no patients/doctors)
+  - OR aerial/isometric view of building plans/blueprints
+    overlaid with subtle network diagram elements
+  - OR a wide-format shot of a technical operations or
+    planning environment (screens, whiteboards, digital maps)
+  - Colour grade should be cool blue/steel tones
+  - No stock-photo doctors or nurses
+  - Style reference: McKinsey/Deloitte infrastructure reports
+
+ICON DIRECTION:
+Minimal two-tone line icons, 1.5px stroke weight
+Avoid filled icons — use outline with selective accent fill
+Feather Icons or Heroicons style
+Colour: var(--accent) #2e7dc4 on light backgrounds
+White on dark backgrounds
+
+LOGO DIRECTION:
+Premium, minimal wordmark approach:
+  - Wordmark: "PCTC" in a geometric sans (Neue Haas Grotesk
+    or similar), with "Ltd" in a lighter weight beside it
+  - OR a simple isometric cube/stack mark suggesting
+    layers of infrastructure, in deep navy + accent blue
+  - The logomark above (layered lines) represents
+    network stack/infrastructure layers — suitable for
+    all formats
+  - Colour: Navy #0a1628 primary, Accent #2e7dc4 secondary
+  - Should work on white, navy, and mid-grey backgrounds
+  - Font for full name: Cormorant Garamond for the
+    full registered name beneath the mark
+
+SEO METADATA:
+Update the <title> and <meta description> with fina
